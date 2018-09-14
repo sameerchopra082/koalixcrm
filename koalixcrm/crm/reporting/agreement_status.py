@@ -25,7 +25,7 @@ class AgreementStatus(models.Model):
         return str(self.id) + " " + str(self.title)
 
 
-class OptionProjectStatus(admin.ModelAdmin):
+class AgreementStatusAdminView(admin.ModelAdmin):
     list_display = ('id',
                     'title',
                     'description',
