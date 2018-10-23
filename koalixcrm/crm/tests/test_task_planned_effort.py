@@ -1,6 +1,5 @@
 import datetime
 import pytest
-import pytz
 from django.test import TestCase
 from koalixcrm.crm.factories.factory_user import AdminUserFactory
 from koalixcrm.crm.factories.factory_customer_billing_cycle import StandardCustomerBillingCycleFactory
