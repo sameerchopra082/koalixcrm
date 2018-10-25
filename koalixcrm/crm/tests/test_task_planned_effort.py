@@ -1,6 +1,5 @@
 import datetime
 import pytest
-import pytz
 from django.test import TestCase
 from koalixcrm.crm.factories.factory_user import AdminUserFactory
 from koalixcrm.crm.factories.factory_customer_billing_cycle import StandardCustomerBillingCycleFactory
@@ -45,7 +44,7 @@ class TaskPlannedEffort(TestCase):
                                                                                 amount=0)
 
     @pytest.mark.back_end_tests
-    def test_planned_effort(self):
+    def test_task_planned_effort(self):
         self.assertEqual(
             (self.test_1st_task.planned_duration()).__str__(), "60")
         self.assertEqual(
