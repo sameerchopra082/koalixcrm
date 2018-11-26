@@ -1,6 +1,5 @@
 import datetime
 import pytest
-import pytz
 from django.test import TestCase
 from koalixcrm.crm.factories.factory_user import AdminUserFactory
 from koalixcrm.crm.factories.factory_customer_billing_cycle import StandardCustomerBillingCycleFactory
@@ -45,7 +44,7 @@ class TaskPlannedEffort(TestCase):
                                                                                 amount=0)
 
     @pytest.mark.back_end_tests
-    def test_planned_effort(self):
+    def test_task_planned_effort(self):
         self.assertEqual(
             (self.test_1st_task.planned_duration()).__str__(), "60")
         self.assertEqual(
@@ -54,6 +53,38 @@ class TaskPlannedEffort(TestCase):
             (self.test_2nd_task.planned_duration()).__str__(), "90")
         self.assertEqual(
             (self.test_2nd_task.planned_costs()).__str__(), "0")
+        StandardEstimationToTaskFactory.create(resource=self.test_human_resource,
+                                               amount="2.00",
+                                               task=self.test_1st_task)
+        StandardEstimationToTaskFactory.create(resource=self.test_human_resource,
+                                               amount="1.50",
+                                               task=self.test_1st_task)
+        StandardEstimationToTaskFactory.create(resource=self.test_human_resource,
+                                               amount="4.75",
+                                               task=self.test_2nd_task)
+        StandardEstimationToTaskFactory.create(resource=self.test_human_resource,
+                                               amount="3.25",
+                                               task=self.test_2nd_task)
+        self.assertEqual(
+            (self.test_1st_task.planned_effort()).__str__(), "3.50")
+        self.assertEqual(
+            (self.test_1st_task.effective_effort(reporting_period=None)).__str__(), "0.0")
+        self.assertEqual(
+            (self.test_2nd_task.planned_effort()).__str__(), "8.00")
+        self.assertEqual(
+            (self.test_2nd_task.effective_effort(reporting_period=None)).__str__(), "0.0")
+
+    @pytest.mark.back_end_tests
+    def test_task_planned_effort_old_reporting_period(self):
+        self.assertEqual(
+            (self.test_1st_task.planned_duration()).__str__(), "60")
+        self.assertEqual(
+            (self.test_1st_task.planned_costs()).__str__(), "0")
+        self.assertEqual(
+            (self.test_2nd_task.planned_duration()).__str__(), "90")
+        self.assertEqual(
+            (self.test_2nd_task.planned_costs()).__str__(), "0")
+        self.test_reporting_period.end = '2018-06-16'
         StandardEstimationToTaskFactory.create(resource=self.test_human_resource,
                                                amount="2.00",
                                                task=self.test_1st_task)
