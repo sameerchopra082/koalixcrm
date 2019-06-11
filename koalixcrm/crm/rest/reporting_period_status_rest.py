@@ -2,7 +2,7 @@ from rest_framework import serializers
 from koalixcrm.crm.reporting.reporting_period_status import ReportingPeriodStatus
 
 
-class OptionAgreementStatusJSONSerializer(serializers.HyperlinkedModelSerializer):
+class OptionReportingPeriodStatusJSONSerializer(serializers.HyperlinkedModelSerializer):
     title = serializers.CharField(source='title', read_only=True)
     description = serializers.CharField(source='description', read_only=True)
     isDone = serializers.BooleanField(source='is_done', read_only=True)
